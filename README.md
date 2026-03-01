@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Aviation Civile de Côte d'Ivoire
 
-## Getting Started
+Portail web officiel présentant le secteur de l'aviation civile de Côte d'Ivoire.
 
-First, run the development server:
+## Aperçu
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Cette application Next.js présente :
+- **Aéroport Félix Houphouët-Boigny** - L'aéroport international d'Abidjan
+- **Compagnies aériennes** - Airlines nationales et internationales opérant en Côte d'Ivoire
+- **Réglementation et sécurité** - Informations sur l'ANAC (Agence Nationale de l'Aviation Civile)
+- **Statistiques clés** - 40+ destinations internationales, 3M+ passagers annuels
+
+## Stack Technique
+
+| Catégorie | Technologie |
+|-----------|-------------|
+| **Framework** | Next.js 15.3.1 (App Router, Export Statique) |
+| **UI** | React 19, Tailwind CSS 4 |
+| **Notifications** | react-toastify 11 |
+| **Polices** | Geist (Vercel) |
+| **Déploiement** | Docker (Node.js 20 Alpine) |
+
+## Structure du Projet
+
+```
+src/app/
+├── page.jsx       # Page d'accueil principale
+├── layout.js      # Layout racine (métadonnées, polices)
+└── globals.css    # Styles Tailwind CSS
+public/            # Assets statiques
+out/               # Sortie de build (fichiers statiques)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Démarrage Rapide
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Développement
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-To learn more about Next.js, take a look at the following resources:
+### Production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Docker
 
-## Deploy on Vercel
+```bash
+docker build -t aviation-ci .
+docker run -p 3002:3002 aviation-ci
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+L'application sera disponible sur [http://localhost:3002](http://localhost:3002).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Points d'Entrée
+
+| Fichier | Description |
+|---------|-------------|
+| `src/app/page.jsx` | Composant principal de la page d'accueil |
+| `src/app/layout.js` | Layout racine avec métadonnées et polices |
+| `next.config.mjs` | Configuration Next.js (mode export statique) |
+| `Dockerfile` | Configuration du conteneur de production |
+
+## Scripts Disponibles
+
+- `npm run dev` - Serveur de développement avec Turbopack
+- `npm run build` - Build de production (export statique vers `/out`)
+- `npm start` - Serveur de production
+- `npm run lint` - Linting du code
+
+## Configuration
+
+L'application utilise l'export statique (`output: 'export'` dans `next.config.mjs`), générant des fichiers HTML/CSS/JS statiques dans le dossier `/out`.
